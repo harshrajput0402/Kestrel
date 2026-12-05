@@ -1,0 +1,25 @@
+# Render Blueprint: Dashboard > New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: kestrel
+    runtime: docker
+    plan: starter            # persistent disks need a paid plan
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: kestrel-reports
+      mountPath: /app/output
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # you type these in the Render dashboard, never in git
+      - key: SERPER_API_KEY
+        sync: false
+      - key: KESTREL_USER
+        value: admin
+      - key: KESTREL_PASSWORD
+        sync: false          # choose a long password
+      - key: KESTREL_SECRET
+        generateValue: true  # signs login cookies
+      - key: KESTREL_MAX_CONCURRENT
+        value: "2"

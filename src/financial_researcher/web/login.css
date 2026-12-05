@@ -1,0 +1,11 @@
+.login-page{display:grid;place-items:center;min-height:100vh;padding:24px}
+.login{width:100%;max-width:380px}
+.login-brand{display:flex;align-items:center;gap:10px;font:600 26px/1 var(--serif);margin-bottom:28px}
+.login h1{margin:0 0 24px;font:400 30px/1.15 var(--serif);letter-spacing:-.01em}
+.login label{display:block;margin:16px 0 4px;font-weight:500;font-size:14px}
+.login input{width:100%;padding:11px 2px;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;font:400 18px/1.2 var(--serif)}
+.login input:focus{outline:none;border-bottom-color:var(--teal);box-shadow:0 2px 0 var(--teal)}
+.login button{width:100%;margin-top:26px;padding:13px;border:0;border-radius:10px;background:var(--teal);color:var(--teal-ink);font-weight:600;cursor:pointer}
+.login button:hover{filter:brightness(1.12)}
+.login button:disabled{opacity:.55;cursor:progress}
+.login-msg{margin:16px 0 0;padding:10px 12px;border-left:3px solid var(--bad);background:var(--paper);border-radius:0 8px 8px 0}

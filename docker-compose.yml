@@ -1,0 +1,16 @@
+services:
+  kestrel:
+    build: .
+    image: kestrel:latest
+    ports:
+      - "8000:8000"
+    env_file: .env            # GEMINI_API_KEY, SERPER_API_KEY, KESTREL_PASSWORD live here
+    environment:
+      KESTREL_DEMO: "0"       # set to "1" to preview the UI with no API keys
+      KESTREL_MAX_CONCURRENT: "2"
+    volumes:
+      - kestrel-data:/app/output   # saved reports survive restarts
+    restart: unless-stopped
+
+volumes:
+  kestrel-data:

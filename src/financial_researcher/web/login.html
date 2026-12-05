@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Kestrel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E4F5C'/%3E%3Cpath d='M3 15 12 6l9 9-9-3z' fill='%23F2B705'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+  <main class="login">
+    <div class="login-brand">
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0E4F5C"/><path d="M3 15 12 6l9 9-9-3z" fill="#F2B705"/></svg>
+      <span>Kestrel</span>
+    </div>
+    <h1>Sign in to the research desk</h1>
+    <form id="login" autocomplete="on">
+      <label for="u">Username</label>
+      <input id="u" name="username" type="text" autocomplete="username" required autofocus>
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" required>
+      <p id="msg" class="login-msg" role="alert" hidden></p>
+      <button id="btn" type="submit">Sign in</button>
+    </form>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel: AI financial research desk</title>
+  <meta name="description" content="Two AI agents research a company on the live web and write you a sourced report.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E4F5C'/%3E%3Cpath d='M3 15 12 6l9 9-9-3z' fill='%23F2B705'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- History rail -->
+  <aside class="rail" id="rail" aria-label="Past reports">
+    <a class="brand" href="/" aria-label="Kestrel home">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#F2B705"/><path d="M3 15 12 6l9 9-9-3z" fill="#101C26"/></svg>
+      <span>Kestrel</span>
+    </a>
+    <p class="rail-title">Past reports</p>
+    <ul id="history" class="history"></ul>
+    <p id="history-empty" class="rail-empty">Reports you generate are saved here.</p>
+    <div class="rail-foot">
+      <span id="model-chip" class="chip">gemini-3.5-flash-lite</span>
+      <button type="button" id="logout" class="signout" hidden>Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="banner" class="banner" role="alert" hidden></div>
+
+    <!-- Ask -->
+    <section class="ask">
+      <h1>Which company should Kestrel look into?</h1>
+      <form id="form" autocomplete="off">
+        <label for="company" class="sr">Company name</label>
+        <input id="company" name="company" type="text" maxlength="80" placeholder="Nvidia, Tata Motors, Stripe…" required>
+        <button id="go" type="submit">Start research</button>
+      </form>
+      <p class="ask-hint">A Researcher agent searches the web, then an Analyst agent writes the report. A run takes about 1 to 3 minutes.</p>
+    </section>
+
+    <!-- Flight path -->
+    <section class="path" id="path" aria-label="Agent progress" hidden>
+      <div class="station" id="st-researcher" data-state="idle">
+        <div class="dot" aria-hidden="true"></div>
+        <div>
+          <h2>Senior Financial Researcher</h2>
+          <p class="st-role">Searches the web through Serper</p>
+          <p class="st-now" id="now-researcher" aria-live="polite">Waiting</p>
+        </div>
+      </div>
+      <div class="leg" id="leg" aria-hidden="true"><i></i></div>
+      <div class="station" id="st-analyst" data-state="idle">
+        <div class="dot" aria-hidden="true"></div>
+        <div>
+          <h2>Market Analyst and Report Writer</h2>
+          <p class="st-role">Turns the findings into a report</p>
+          <p class="st-now" id="now-analyst" aria-live="polite">Waiting</p>
+        </div>
+      </div>
+      <p class="clock" id="clock" aria-label="Elapsed time">0:00</p>
+    </section>
+
+    <!-- Workspace -->
+    <section class="work" id="work" hidden>
+      <article class="report-wrap">
+        <div class="report-bar" id="report-bar" hidden>
+          <span class="report-meta" id="report-meta"></span>
+          <div class="actions">
+            <button type="button" class="ghost" id="btn-copy">Copy markdown</button>
+            <a class="ghost" id="btn-dl" href="#" download>Download .md</a>
+            <button type="button" class="ghost" id="btn-print">Print or save PDF</button>
+          </div>
+        </div>
+        <div id="report" class="report" tabindex="-1"></div>
+        <div id="placeholder" class="placeholder">
+          <p>The report appears here when the Analyst finishes.</p>
+        </div>
+        <div id="error" class="error" hidden></div>
+      </article>
+
+      <aside class="notes" aria-label="Field notes">
+        <h2>Field notes</h2>
+        <ol id="log" class="log"></ol>
+        <nav id="toc" class="toc" aria-label="Report outline" hidden>
+          <h2>In this report</h2>
+          <ul id="toc-list"></ul>
+        </nav>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
